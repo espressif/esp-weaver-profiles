@@ -1,0 +1,4 @@
+# Each vendor reviews its own directory. Espressif reviews everything else,
+# including the index and the tooling.
+*                       @espressif/esp-weaver-maintainers
+/vendors/espressif/     @espressif/esp-weaver-maintainers

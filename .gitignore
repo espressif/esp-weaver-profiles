@@ -1,0 +1,6 @@
+# Left by earlier versions of tools/build_index.sh.
+.esp_weaver/
+.venv/
+.cache/
+__pycache__/
+out/

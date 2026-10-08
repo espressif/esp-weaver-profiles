@@ -1,0 +1,7 @@
+# Runtime dependencies of this repository's profile and index tools.
+PyYAML==6.0.3
+voluptuous==0.15.2
+
+# Linters CI runs.
+yamllint==1.35.1
+codespell==2.3.0

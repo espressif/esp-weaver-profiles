@@ -1,0 +1,81 @@
+---
+# GitLab CI for the ESP-Weaver profile repository.
+#
+# GitLab is where changes are merged; GitHub (espressif/esp-weaver-profiles)
+# is a mirror that `push_to_github` updates from master, and where vendors
+# open pull requests and the integration reads the files.
+
+stages:
+  - lint
+  - deploy
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHONUNBUFFERED: "1"
+
+cache:
+  key: "python-deps-v1"
+  paths:
+    - .cache/pip
+
+.python-base:
+  image: python:3.13.2
+  tags:
+    - shell
+  before_script:
+    - python3 -m venv .venv
+    - source .venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+
+profiles:
+  extends: .python-base
+  stage: lint
+  script:
+    - tools/build_index.sh . --check
+    # The README and format examples must validate as written.
+    - python tools/ci/check_doc_examples.py
+
+yamllint:
+  extends: .python-base
+  stage: lint
+  script:
+    # Configured by .yamllint; scans the whole checkout.
+    - yamllint .
+
+codespell:
+  extends: .python-base
+  stage: lint
+  script:
+    # Configured by .codespellrc; scans the whole checkout.
+    - codespell
+
+push_to_github:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "master"'
+      when: on_success
+    - when: never
+  image: python:3.13.2
+  tags:
+    - shell
+  variables:
+    GIT_STRATEGY: clone
+  needs:
+    - profiles
+    - yamllint
+    - codespell
+  script:
+    - install -m 700 -d ~/.ssh
+    - echo -n "$GH_PUSH_KEY" > ~/.ssh/id_rsa_base64
+    - base64 --decode --ignore-garbage ~/.ssh/id_rsa_base64 > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - |
+      cat > ~/.ssh/known_hosts <<'EOF'
+      github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+      EOF
+    - chmod 644 ~/.ssh/known_hosts
+    - git remote remove github &>/dev/null || true
+    - git remote add github git@github.com:espressif/esp-weaver-profiles.git
+    - ${CI_PROJECT_DIR}/tools/ci/push_to_github.sh
+    - echo "Pushed to GitHub"
