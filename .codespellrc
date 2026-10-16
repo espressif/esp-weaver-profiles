@@ -1,0 +1,5 @@
+[codespell]
+# The only place codespell is configured; CI runs plain ``codespell``.
+skip = *.json,.git,.esp_weaver,.venv,.cache
+ignore-words-list = hass,te
+quiet-level = 2
