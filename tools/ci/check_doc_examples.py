@@ -62,7 +62,7 @@ def main() -> int:
     if not found:
         print("no complete profile example found in the documents")
         return 1
-    print(f"{found} doc example(s) validate")
+    print(f"doc examples validated: {found}")
     return 0
 
 

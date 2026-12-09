@@ -1,0 +1,58 @@
+# The repository as a Python package: the product profiles and their index,
+# as files. Released to PyPI by .github/workflows/release.yml.
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "esp-weaver-profiles"
+version = "0.0.1"
+description = "Product profiles for ESP-Weaver: the Home Assistant entities each ESP RainMaker product is shown as"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Espressif Systems", email = "developer@espressif.com"},
+]
+keywords = ["espressif", "esp32", "rainmaker", "home-assistant"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Home Automation",
+    "Typing :: Typed",
+]
+# Data only: the package reads none of the files it carries.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/espressif/esp-weaver-profiles"
+Issues = "https://github.com/espressif/esp-weaver-profiles/issues"
+Changelog = "https://github.com/espressif/esp-weaver-profiles/blob/master/CHANGELOG.md"
+
+# The repository keeps the files at its root, where the paths in index.json
+# point; the wheel carries them inside the package, under the same paths.
+[tool.hatch.build.targets.wheel]
+only-include = ["esp_weaver_profiles", "vendors"]
+# Profiles only: the conventions are a document for those who write them.
+exclude = ["*.md"]
+
+[tool.hatch.build.targets.wheel.sources]
+"vendors" = "esp_weaver_profiles/vendors"
+
+[tool.hatch.build.targets.wheel.force-include]
+"index.json" = "esp_weaver_profiles/index.json"
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "esp_weaver_profiles",
+    "vendors",
+    "index.json",
+    "CHANGELOG.md",
+    "docs",
+    "tools",
+    "requirements.txt",
+]

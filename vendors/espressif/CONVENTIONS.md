@@ -1,7 +1,11 @@
 # Conventions for the Espressif product profiles
 
-The files beside this one are the reference profiles ESP-Weaver ships: one
-product profile per useful RainMaker device type, 35 in all. The standard
+The files in `classic/` and `neo/` beside this one are the reference profiles
+ESP-Weaver ships: one product profile per useful RainMaker device type, 35 in
+each directory. `classic/` is for firmware built on ESP RainMaker, `neo/` for
+firmware built on ESP RainMaker Neo; [section 14](#14-the-classic-and-neo-directories)
+lists where the two differ. Sections 1 to 13 describe the `classic/` files and
+hold for the `neo/` files except where section 14 states otherwise. The standard
 types `esp.device.other` and `esp.device.thread-br` are omitted because
 neither has an entity mapping; offering either as a product would let a user
 bind a device without creating a primary entity. This file records how the
@@ -14,10 +18,10 @@ the integration's `docs/device_profiles_in_detail.md`. This file does not repeat
 explains the decisions behind the shipped files.
 
 The ten services (`esp.service.*`) are not in this directory. They are shared
-by every product and live in the integration, in
+by every product and are maintained in the integration, in
 `custom_components/esp_weaver/device_profiles/service_layer.yaml`. The
-closing notes of that file keep the service-side decisions, and refer back to
-the sections here when a rule is common to both.
+comment above each service in that file keeps the service-side decisions, and
+the file refers back to this document when a rule is common to both.
 
 Contents
 
@@ -27,13 +31,14 @@ Contents
 4. [The agreement rule](#4-the-agreement-rule)
 5. [Structure and keys](#5-structure-and-keys)
 6. [Value conventions](#6-value-conventions)
-7. [device_class / state_class / unit](#7-device_class--state_class--unit)
+7. [device_class, state_class and unit](#7-device_class-state_class-and-unit)
 8. [Platform values](#8-platform-values)
 9. [Formatting conventions](#9-formatting-conventions)
 10. [Extended types](#10-extended-types)
 11. [Parameter and input platforms](#11-parameter-and-input-platforms)
 12. [Name avoidance](#12-name-avoidance)
 13. [Maintenance](#13-maintenance)
+14. [The classic and neo directories](#14-the-classic-and-neo-directories)
 
 ## 1. What the directory holds
 
@@ -41,7 +46,7 @@ Contents
 |-------|-------|--------------|-----------|
 | RainMaker standard model | 19 | the applicable `ESP_RMAKER_DEVICE_*` macros of `esp_rmaker_standard_types.h` | SDK headers, then the official documentation; see [section 3](#3-sources-of-authority) |
 | Extended types, group A | 9 | `humidifier`, `valve`, `siren`, `vacuum`, `lawn-mower`, `event`, `remote-control`, `water-heater-control`, `alarm-panel` | Home Assistant's platform model; see [section 10](#10-extended-types) |
-| Extended types, group B | 7 | `sensor`, `humidity-sensor`, `binary-sensor`, `imu-gesture`, `interactive-input`, `battery-energy`, `low-power-sleep` | the ESP-Weaver example firmware; see [section 10](#10-extended-types) |
+| Extended types, group B | 7 | `sensor`, `humidity-sensor`, `binary-sensor`, `imu-gesture`, `interactive-input`, `battery-energy`, `low-power-sleep` | Espressif's ESP-Weaver example firmware; see [section 10](#10-extended-types) |
 
 Every file declares exactly one device type, names the product after it
 (`product: humidifier` for `esp.device.humidifier`) and carries `model: "*"`,
@@ -54,52 +59,59 @@ What is deliberately not here:
   not define: `dimmer`, `contact-sensor`, `motion-sensor`, `doorbell`,
   `security-panel`, `water-heater`, `set-top`, `remote`, `refrigerator`.
   Firmware using them declares the string literally in a custom profile.
-- Vendor products. They go to `vendors/<vendor>/<product>.yaml` in this
-  repository, or stay in the Home Assistant configuration folder as
-  `esp_weaver/<vendor>/<product>.yaml`.
+- Vendor products. They go to `vendors/<vendor>/classic/<product>.yaml` or
+  `vendors/<vendor>/neo/<product>.yaml` in this repository, or stay in the
+  Home Assistant configuration folder as `esp_weaver/<vendor>/<product>.yaml`.
 - `esp.param.name`, the device name parameter RainMaker manages itself. It
   produces no entity and is omitted from every device block.
 
 ## 2. Matching rules
 
-Matching is pure lookup. Nothing is inferred from a type string, a parameter
+Matching is a lookup only. Nothing is inferred from a type string, a parameter
 type or a name.
 
 Product level, done by the integration when a device is added. A profile fits
 a device when both hold:
 
-1. The set of device types the profile declares equals the set the device
-   reports, `esp.device.*` strings compared as a set. A device reporting a
-   type the profile lacks, or lacking one the profile declares, does not fit.
+1. The profile is for the SDK the device's firmware is built on. A file under
+   `classic/` or `neo/` is for that SDK's devices alone, and a file under
+   neither is for either; the integration knows the SDK from the mDNS service
+   the device is found under
+   ([section 14](#14-the-classic-and-neo-directories)).
 2. The `model` string equals the one the device reports, byte for byte. The
    reference profiles name `"*"`: a firmware opts into them by calling
    `esp_rmaker_node_add_model(node, "*")`. Without that call RainMaker
    reports the project name, and a product that reports `A3` needs a profile
    that names `A3`. `"*"` is a literal, not a wildcard.
 
-Firmware whose mDNS TXT record carries no `types` is held only to the first
-rule, against the types read from the device after connecting; the second is
-skipped because that firmware's model is its project name.
+Device types take no part at this level. They are resolved when the entities
+are created: a device type the device reports and the profile does not declare
+has no entities, and one the profile declares and the device lacks creates
+no entity.
 
-Within the profile, done when the entities are built:
+Firmware whose mDNS TXT record carries no `model` is held only to the first
+rule; the second is skipped because that firmware's model is its project
+name, which does not identify the product.
+
+Within the profile, when the entities are created:
 
 - `type` is matched exactly against the type the firmware reports,
   `esp.device.*` for devices and `esp.service.*` for services. Users may
   rename a device, so a block is never found by name alone.
 - `name` is optional. Added only when one node has several devices of the
-  same type that must be told apart; matched exactly and case-sensitively
-  against the firmware's device name. A block with a name beats a block
+  same type that must be distinguished; matched exactly and case-sensitively
+  against the firmware's device name. A block with a name takes precedence over a block
   without one for that device.
 - `param` under an attribute locates the parameter by its name, exactly. The
   parameter's `type` takes no part in matching; it is metadata for
   declaration and validation (see [section 4](#4-the-agreement-rule)).
-- A parameter the block does not declare is skipped: no entity, no guess. A
+- A parameter the block does not declare is skipped: no entity is created and nothing is inferred. A
   declared parameter the device does not report leaves its entity out, unless
   the attribute is marked `optional: true`.
 
 ## 3. Sources of authority
 
-Two levels, with different jobs.
+There are two levels of authority, each with its own scope.
 
 ### 1. The set of device and service types comes from the SDK headers only
 
@@ -119,15 +131,15 @@ created at all, and a clash gives one string two meanings.
 
 ### 1b. Parameter types do not take part in matching
 
-Parameter types are metadata. The value written is what the firmware actually
+Parameter types are metadata. The value written is what the firmware
 reports: the dedicated type the official documentation defines, not the
 generic type from the headers. The generic type would validate, but it would
 not agree with real firmware and would suggest RainMaker never defined the
 semantics.
 
 The standard model uses 13 parameter types that exist only in the
-documentation and have no header macro. Each is marked inline with
-`# no header macro`:
+documentation and have no header macro. They are not marked in the files;
+this list is the record:
 
 `esp.param.lockstate`, `setpoint-temperature`, `volume`, `mute`,
 `media-activity-state`, `media-activity-control`, `app-selector`,
@@ -149,7 +161,7 @@ Power; `temperature-sensor` creates Name and Temperature); the other 17 have
 none. That part follows the
 [standard types documentation](https://docs.rainmaker.espressif.com/docs/dev/firmware/fw_usage_guides/custom-types-standard-types/).
 
-Where documentation and headers disagree, the headers win, because the macro
+Where documentation and headers disagree, the headers take precedence, because the macro
 value is what the firmware compiles in. Five known conflicts:
 
 | Subject | Documentation | Header | Used here |
@@ -157,17 +169,17 @@ value is what the firmware compiles in. Five known conflicts:
 | Schedule service type | `esp.service.schedules` | `esp.service.schedule` | header |
 | OTA parameter names | OTA URL, OTA Status, OTA Info | URL, Status, Info | header |
 | Time service parameters | TZ, TZ-POSIX only | also Timestamp | header |
-| Colour temperature name | device table says Color Temperature, parameter table says CCT | `ESP_RMAKER_DEF_CCT_NAME` = CCT | CCT |
+| Colour temperature name | device table gives Color Temperature, parameter table gives CCT | `ESP_RMAKER_DEF_CCT_NAME` = CCT | CCT |
 | Hue `ui_type` | `esp.ui.slider` | `esp_rmaker_hue_param_create()` sets `ESP_RMAKER_UI_HUE_SLIDER` | `esp.ui.hue-slider` |
 
 Apart from these, parameter names, `data_type`, `ui_type`, `bounds` and
 value meanings follow the documentation, so real firmware agrees.
 
-Parts with no authoritative values, where the documentation says "varies by
-device type": the air conditioner's Mode strings and the meaning of its Fan
-Speed levels, the Media State and Media Control strings, the washer's Mode
-values. The `map` and `options` given for them are what the RainMaker app
-commonly uses. A vendor whose firmware uses other strings changes them in a
+Parts with no authoritative values, which the documentation leaves to the
+device: the air conditioner's Mode strings and the meaning of its Fan Speed
+levels, the Media State and Media Control strings. The `map` and `options`
+given for them are what the ESP RainMaker Apps commonly use. The washer's Mode
+has no `map` or `options`: the firmware's `valid_strs` fill the list. A vendor whose firmware uses other strings changes them in a
 custom profile; the reference file is not edited for one vendor.
 
 ### When to use the generic parameter types
@@ -196,20 +208,41 @@ integration holds them to the report:
 1. A field the profile leaves out is taken from the device. The reference
    files still write them, because they document what a conforming firmware
    reports and because the comparison catches typos.
-2. A field the profile states must equal what the device reports. `bounds`
+2. A field the profile states must equal what the device reports; a field the
+   device does not report is not compared. `bounds`
    is compared as a whole block; `options` as a set, in any order;
-   `properties` on the `read` and `write` flags only. The storage flags
-   `time_series`, `simple_ts` and `persist` affect cloud storage and
-   persistence across power loss, not the Home Assistant mapping, so they are
-   not written and not compared.
+   `properties` as the set of flags, less the storage flags: `time_series`,
+   `simple_ts` and `persist` affect cloud storage and persistence across
+   power loss, not the Home Assistant mapping, so they are not written and
+   not compared. Every other flag is: `read`, `write`, and ESP RainMaker
+   Neo's `indexed` (see [section 14](#14-the-classic-and-neo-directories)).
 3. A field that differs leaves the entity out. The log names the field and
-   both values once, the summary shown when the device is added lists the
-   entity under the entities that were skipped, and the device is otherwise
-   set up. Nothing is silently taken from either side.
+   both values once, as an error, and the device is otherwise set up. Nothing is silently taken from either side.
+4. The `unit` of an entity is held to the report the same way. ESP RainMaker
+   Neo firmware reports a `unit` on a parameter (the classic SDK reports
+   none), and the unit an entity shows is the profile's, so a reading in
+   another unit would be shown under the wrong one. Where the device reports
+   a unit for the parameter behind a `sensor`'s `state`, a `number`'s
+   `value`, or a `climate`'s or `water_heater`'s `current_temperature` and
+   `target_temperature`, it must be the entity's `unit`; a `climate` or
+   `water_heater` that writes none is in °C. The names compared are the ones
+   Neo's SDK defines:
 
-The rule is strict on purpose. Firmware and profile normally share an author,
+   | Device reports | `unit` | Device reports | `unit` |
+   |----------------|--------|----------------|--------|
+   | `celsius` | `°C` | `kpa` | `kPa` |
+   | `fahrenheit` | `°F` | `degrees` | `°` |
+   | `kelvin` | `K` | `seconds` | `s` |
+   | `lux` | `lx` | `minutes` | `min` |
+   | `percent` | `%` | `cubic_meters_per_hour` | `m³/h` |
+
+   A device that reports no unit, or a name outside this table, is not
+   compared; neither is an entity that writes no `unit`, nor an extra
+   attribute.
+
+The rule is deliberately strict. Firmware and profile normally share an author,
 so a mismatch is almost always a typo, and an entity built from the wrong
-range or access would misbehave quietly. The way to accept a firmware that
+range or access would behave incorrectly without any error. The way to accept a firmware that
 differs is a custom profile that states what it reports, or that leaves the
 field out.
 
@@ -231,7 +264,7 @@ devices[] / services[]        mirror the two top-level arrays of a RainMaker con
    attributes                 attribute name -> the parameter behind it
    extra_attributes           read-only overflow; see "Fallback rule" below
    auto_reset, alert, threshold, state_when
-                              see docs/device_profiles_in_detail.md
+                              see the integration's docs/device_profiles_in_detail.md
 ```
 
 Fields of an `attributes` or `extra_attributes` value, in the order they are
@@ -239,9 +272,9 @@ written:
 
 | Field | Meaning |
 |-------|---------|
-| `param` | the parameter name in the firmware, the RainMaker param's `name` field |
+| `param` | the parameter name in the firmware, the RainMaker param's `name` field (its `id` on ESP RainMaker Neo, 15 bytes at most: see [section 14](#14-the-classic-and-neo-directories)) |
 | `type` | the RainMaker parameter type, `esp.param.*` |
-| `data_type` | `bool`, `int`, `float`, `string`, `array`, `object` |
+| `data_type` | `bool`, `int`, `float`, `string`, `array`, `object`, and on ESP RainMaker Neo `int64` |
 | `ui_type` | `esp.ui.*`; left out where the SDK sets none |
 | `properties` | `[read]`, `[write]` or `[read, write]` |
 | `optional` | `true` when the entity is built even if the parameter is not reported |
@@ -271,8 +304,8 @@ alone (the washer, the environment sensor) puts them on `switch`, `number`,
 `select` or `sensor` by natural meaning.
 
 `extra_attributes` differs from `platform: none`: the former has a value
-worth showing that the main entity has no place for; the latter has nothing
-to show (OTA URL, the schedules array) and produces nothing.
+worth showing that the main entity has no place for; the latter has no value
+to show (OTA URL, the schedules array) and produces no entity.
 
 ## 6. Value conventions
 
@@ -314,7 +347,7 @@ reported; Home Assistant then shows it, or refuses it where the attribute is
 one of the fixed enumerations above. The extended types fix the values
 themselves and use `options` instead.
 
-YAML pitfall: unquoted `off`, `on`, `yes`, `no`, `y`, `n` parse as booleans,
+Note on YAML: unquoted `off`, `on`, `yes`, `no`, `y`, `n` parse as booleans,
 on both the key and the value side of a `map`. Quote them:
 `map: { 0: "off", 1: low }`, `map: { "Off": "off", Cool: cool }`.
 
@@ -346,7 +379,7 @@ out so that the firmware's `valid_strs` fill the list.
 Write-only attributes are the target of service calls, not Home Assistant
 attributes: `media_player.media_control` receives `media_play`, `media_pause`,
 `media_stop`, `media_next_track` and `media_previous_track`. Its `map` runs
-the other way, Home Assistant action to firmware command, and says so inline.
+the other way, Home Assistant action to firmware command, and is annotated inline.
 
 Composed attributes: a light's `hue` and `saturation` are declared separately
 and the integration composes `hs_color = (Hue, Saturation)`, splitting it
@@ -356,7 +389,7 @@ and the light falls back to colour temperature or brightness mode.
 Lock writes: `lock.lock` and `lock.unlock` write Lock State 1 and 0 (see the
 `map`). `jammed` (2) is reported by the firmware and never written.
 
-## 7. device_class / state_class / unit
+## 7. device_class, state_class and unit
 
 These keys do not affect reads or writes. They affect icons, state text, unit
 validation and long-term statistics. Under the "no inference" rule they are
@@ -366,7 +399,7 @@ always written explicitly and never derived from `esp.param.*`.
 `total_increasing`. A numeric sensor needs it to enter long-term statistics;
 without it Home Assistant keeps only the current value.
 
-Hard constraints. Breaking them makes Home Assistant refuse the entity, not
+The following constraints are mandatory. Violating them makes Home Assistant reject the entity, not
 warn:
 
 1. `device_class` and `unit` must agree: `temperature` accepts only °C, °F
@@ -419,15 +452,15 @@ Among the services, OTA, schedules, scenes, local control, user auth, groups
 and the controller are all `none`. OTA in particular: Home Assistant's
 `update` platform needs a version to offer and a release to install, which
 the OTA service's URL, Status and Info parameters do not provide, so the
-integration creates no update entity. See the closing notes of
-`service_layer.yaml`.
+integration creates no update entity. See the comment above the OTA service
+in `service_layer.yaml`.
 
 ## 9. Formatting conventions
 
 - `attributes` in expanded form, one field per line, for field-by-field
   review and diff.
-- `extra_attributes` in single-line flow form; they have few fields, fixed to
-  `param`, `type`, `properties` and sometimes `map`.
+- `extra_attributes` in single-line flow form; they have few fields: `param`, `type`,
+  `properties`, and where needed `data_type`, `bounds` or `options`.
 - Field order as in [section 5](#5-structure-and-keys); absent fields are
   skipped without changing the relative order.
 - Type names copied from the SDK macros as they are, including the SDK's
@@ -437,7 +470,7 @@ integration creates no update entity. See the closing notes of
   `vendor_labels`, `product`, `product_label`, optional `product_labels`,
   `model`, and `devices`. Titles and common rules stay in this document
   instead of being repeated in every profile. `vendor` is the lowercase
-  stable id used for matching and repository paths.
+  stable ID used for matching and repository paths.
   `vendor_label` is the canonical vendor display name, and `vendor_labels`
   maps locale tags to localized vendor display names. `product_label` is the
   canonical product display name; `product_labels` optionally maps locale
@@ -445,8 +478,8 @@ integration creates no update entity. See the closing notes of
   four label fields are display-only metadata and do not enter the profile
   content hash.
 - The keys of `vendor_labels` / `product_labels` must be language codes Home
-  Assistant reports (`en`, `zh-Hans`, `zh-Hant`, ...); schema validation
-  refuses any other key. A code Home Assistant never reports, such as
+  Assistant reports (such as `en`, `zh-Hans` or `zh-Hant`); schema validation
+  rejects any other key. A code Home Assistant never reports, such as
   `en-Hans`, would match no user and fail silently, so it is rejected where
   it is written instead.
 - Every `key` is the parameter's role in lowercase snake case (`power`,
@@ -486,7 +519,7 @@ vendor value set to translate from.
 
 `sensor`, `humidity-sensor`, `binary-sensor`, `imu-gesture`,
 `interactive-input`, `battery-energy`, `low-power-sleep`. Each matches a
-device in the example firmware shipped beside the integration.
+device in Espressif's ESP-Weaver example firmware.
 
 #### Authority for the parameter table
 
@@ -528,14 +561,14 @@ marked `# non-SDK type` line by line.
 profile format matches parameters by name and has no wildcard on a type
 prefix, for three reasons:
 
-1. A wildcard would be inference. A type prefix says nothing about the
+1. A wildcard would be inference. A type prefix does not determine the
    entity's unit, device class, icon or bounds; declaring each parameter lets
-   the 15 threshold numbers of the environment sensor carry all four.
+   the 14 threshold numbers of the environment sensor carry all four.
 2. A wildcard would be wrong for some parameters: `threshold_alarm_enabled`
    is a bool and belongs on `switch`, not `number`.
 3. The cost is acceptable: a vendor's own configuration parameters on one of
    these types need a custom profile, and a vendor defining its own device
-   type writes a custom profile anyway.
+   type writes a custom profile in any case.
 
 #### Two schema keys group B relies on
 
@@ -548,12 +581,11 @@ prefix, for three reasons:
 
 #### Firmware note recorded for the maintainers
 
-The ESP-Weaver examples in the esp-rainmaker repository call
-`esp_rmaker_node_add_model()` with models of their own (`EW-SENSOR`,
-`EW-STD-SWITCHES`, `A3`, and so on). Flashed as they are, those devices do
-not match a reference profile's `"*"` and are listed only under a profile
-that names their model; to try them against the reference profiles, change
-the model to `"*"` first.
+The ESP-Weaver example firmware calls
+`esp_rmaker_node_add_model()` with `"*"` (`NODE_MODEL` in each example's
+`app_priv.h`), so flashed as they are they match the reference profiles. A
+product built from one of them sets a model of its own, and then needs a
+profile that names that model.
 
 ## 11. Parameter and input platforms
 
@@ -569,7 +601,7 @@ following shape to any device:
 | `button` | `esp.param.toggle` | `bool` | `esp.ui.push-btn-big` | writing `true` triggers the action once |
 | `date` | `esp.param.mode` | `string` `YYYY-MM-DD` | `esp.ui.text` | date setpoint |
 | `time` | `esp.param.mode` | `string` `HH:MM:SS` | `esp.ui.text` | time setpoint |
-| `datetime` | `esp.param.mode` | `string` ISO 8601, or `int`/`float` epoch seconds | `esp.ui.text` | text is parsed as UTC when it carries no zone |
+| `datetime` | `esp.param.mode` | `string` ISO 8601, or `int`/`int64`/`float` epoch seconds | `esp.ui.text` | text is parsed as UTC when it carries no zone |
 
 Readability and writability follow the `properties` the parameter reports,
 under the agreement rule; `button` only writes, as noted in
@@ -589,7 +621,7 @@ listed to show they were considered and excluded, not forgotten:
   reads and writes: `conversation`, `assist_satellite`, `stt`, `tts`,
   `wake_word`, `notify`, `image_processing`, `ai_task`.
 
-Where one of these is really needed, use an automation or another integration
+Where one of these is required, use an automation or another integration
 on the Home Assistant side rather than the RainMaker model. With the 25
 implemented platforms and these 21 exclusions every Home Assistant entity
 domain has an explicit decision. Home Assistant releases add domains, and new
@@ -597,7 +629,7 @@ ones are not covered automatically; extend this list when they appear.
 
 ## 12. Name avoidance
 
-Hard rule: an extended type's `type` must not equal any of the names below. A
+Mandatory rule: an extended type's `type` must not equal any of the names below. A
 clash gives one type string two incompatible interpretations, and the
 ambiguity is removed at naming time, never left to runtime.
 
@@ -617,8 +649,8 @@ Officially, Arm State is `esp.param.arm-state`, a bool with only disarmed and
 armed. Here it is a five-state string (`disarmed`, `armed_home`,
 `armed_away`, `armed_night`, `triggered`) to match `alarm_control_panel`.
 The two are incompatible; under the same name, firmware written to the
-official definition would be refused by the agreement rule on `data_type` and
-get no entity, and firmware written to this one would be unreachable from a
+official definition would be rejected by the agreement rule on `data_type` and
+have no entity, and firmware written to this one would be unreachable from a
 profile written to the official one. With different names they do not
 interfere: a `security-panel` goes through a custom profile, an `alarm-panel`
 through this file. The other four alarm parameters (Fire, Water, CO and
@@ -628,8 +660,8 @@ Burglary Alarm State) agree on both sides, read-only bools, and are reused.
 `esp.device.water-heater`. Officially the device has only Name and
 Temperature, the current water temperature, read-only, which cannot support
 `water_heater`; that needs a switch, a target temperature and an operation
-mode. Here Power, Setpoint Temperature and Mode are added. A superset rather
-than a conflict, but renamed anyway: when the official side later adds
+mode. Here Power, Setpoint Temperature and Mode are added. This is a superset rather
+than a conflict, but the type is renamed nevertheless: when the official side later adds
 parameters to `water-heater`, their names may not match these.
 
 `esp.device.remote-control`, avoiding the official `esp.device.remote`.
@@ -638,7 +670,7 @@ Volume and Mute, an AV remote. Here Power and Activity, the `remote`
 platform's activity remote. The parameter sets barely overlap.
 
 Firmware implemented to the official documentation, reporting
-`security-panel`, `water-heater` or `remote`, gets no entities from these
+`security-panel`, `water-heater` or `remote`, has no entities from these
 files and needs a custom profile. A security panel's arm parameter converts
 to Home Assistant values with `map: { false: disarmed, true: armed_away }`.
 
@@ -651,9 +683,9 @@ Two similar names that do not conflict, recorded so they are not re-checked:
 
 ## 13. Maintenance
 
-- The integration ships a byte-identical copy of this directory as its
-  built-in profiles, under `custom_components/esp_weaver/device_profiles/espressif/`.
-  Maintainers copy changes across by hand; the integration's
+- The integration ships a byte-identical copy of the profile files in this
+  directory as its built-in profiles, under `custom_components/esp_weaver/device_profiles/espressif/`.
+  Maintainers copy changes across manually; the integration's
   `tools/check_shipped_profiles.py --repository <path>` reports any
   difference and `--sync` copies the repository's files over the shipped
   ones. Neither repository's CI performs the sync.
@@ -664,9 +696,156 @@ Two similar names that do not conflict, recorded so they are not re-checked:
   content hash as well. Regenerate `index.json` after either kind of change
   with the repository's `tools/build_index.sh`, and commit the result on the
   same branch. CI checks that the committed index is current.
-- Service-side decisions live in the closing notes of `service_layer.yaml`.
-  When a rule applies to both sides, it is written here and referenced from
-  there.
+- Service-side decisions are recorded in the comment above each service in
+  `service_layer.yaml`. When a rule applies to both sides, it is written here
+  and referenced from there.
 - When adding an extended type: check [section 12](#12-name-avoidance), use
   `model: "*"`, declare the type in exactly one file, and keep the file header
   layout consistent with the others.
+
+## 14. The classic and neo directories
+
+The reference profiles come in two sets, one per RainMaker SDK:
+
+| Directory | For firmware built on | Measured against |
+|-----------|-----------------------|------------------|
+| `classic/` | ESP RainMaker (`esp-rainmaker`) | sections 1 to 13 |
+| `neo/` | ESP RainMaker Neo | `esp-rainmaker-neo-firmware` at `bdc30927` (SDK 0.8.0): `esp_rmaker_standard_params.c` and the `light`, `fan`, `switch`, `temp_sensor` and `multi_device` examples |
+
+Both hold the same 35 device types. The agreement rule of
+[section 4](#4-the-agreement-rule) is the same for both sets, each against
+its own firmware, which is why one file cannot serve both: a Neo light
+reports `Light Mode` as 1-2, a classic one as 0-2.
+
+### Names
+
+The two files for one device type are one product. They have the same file
+name, the same `vendor`, `product`, `model` and labels, and so the same ID;
+they differ only in their directory:
+
+| | `classic/` | `neo/` |
+|---|---|---|
+| File | `classic/fan.yaml` | `neo/fan.yaml` |
+| `product` | `fan` | `fan` |
+| `product_label` | `Fan` | `Fan` |
+| `product_labels.zh-Hans` | `风扇` | `风扇` |
+| `vendor`, `model` | `espressif`, `"*"` | the same |
+
+The integration lists the product once (`Fan-*`) and, when it is selected,
+downloads both files. It then scans for devices of both SDKs. The device
+list does not show which SDK a device is built on; the integration determines it from
+the mDNS service under which the device is discovered (`_esp_local_ctrl._tcp` for
+classic, `_esp_rmaker_ctrl._tcp` for Neo) and checks the selected device
+against the file in that SDK's directory: `neo/fan.yaml` for a Neo device,
+`classic/fan.yaml` for a classic one.
+
+Every vendor's files follow the same layout: a product file is in `classic/`
+or `neo/`, and the repository accepts none directly under
+`vendors/<vendor>/`. A product with a file in one directory only is for that
+SDK's devices only.
+
+### Where the two sets differ
+
+A file in `neo/` starts as a copy of the `classic/` file for the same type;
+only what Neo firmware reports differently is changed.
+
+| Type | `classic/` | `neo/` | What Neo firmware reports |
+|------|------------|--------|---------------------------|
+| lightbulb, light | `Light Mode`: `bounds` 0-2, `map` with `0: unknown` | `bounds` 1-2, `map` of 1 and 2 only | `esp_rmaker_light_mode_param_create()` reports 1-2 (1 is HSV, 2 is CCT) |
+| fan | `Speed`: `bounds` 0-5 | `bounds` 1-5 | the `fan` and `multi_device` examples report `Speed` as 1-5 |
+
+Ten more files name some parameters by a shorter ID, as listed under
+[Parameter IDs](#parameter-ids) below, and are otherwise the `classic/`
+files. The remaining 22 are the same in both directories. Neo's SDK has
+standard creation helpers for the switch, lightbulb, fan and temperature
+sensor only; the other device types exist there as type names, so their
+`neo/` files state what the `classic/` files do, under IDs Neo firmware can
+have, until Neo firmware for them can be measured.
+
+Two values a `neo/` file states are one of two that Neo's own helpers can
+report. Firmware that reports the other one is not the reference product's
+and has a profile of its own:
+
+- `Light Mode` is written `ui_type: esp.ui.dropdown`, which the `light`
+  example reports. `esp_rmaker_light_mode_param_create()` reports
+  `esp.ui.hidden` instead when called with `ui_hidden` set.
+- `Speed` is written `bounds` 1-5, which the `fan` and `multi_device`
+  examples report after narrowing the range with
+  `esp_rmaker_param_add_bounds()`. `esp_rmaker_speed_param_create()` alone
+  reports 0-5.
+
+### Parameter IDs
+
+Neo's SDK creates a device, a service or a parameter only under an ID of 15
+bytes at most and without a `.`: the ID is the NVS key the value is kept
+under, and `.` separates IDs in a path. `esp_rmaker_param_create()` returns
+`NULL` for any other ID. The classic SDK has no such limit, and the classic
+reference firmware uses longer names, so a `neo/` file that kept them would
+describe entities no Neo firmware can have. The `neo/` files name these
+parameters by a shorter ID; the parameter `type`, the entity and its `key`
+are the classic ones, so only the firmware's ID differs.
+
+| File | `classic/` name | `neo/` ID |
+|------|-----------------|-----------|
+| air_conditioner, thermostat, water_heater_control | `Setpoint Temperature` | `Setpoint Temp` |
+| alarm_panel | `Fire Alarm State`, `Water Alarm State`, `CO Alarm State`, `Burglary Alarm State` | `Fire Alarm`, `Water Alarm`, `CO Alarm`, `Burglary Alarm` |
+| imu_gesture | `Gesture Confidence`, `Orientation Change` | `Confidence`, `Orient Change` |
+| imu_gesture | `Clap Single Event`, `Clap Double Event`, `Clap Triple Event` | `Single Clap`, `Double Clap`, `Triple Clap` |
+| low_power_sleep | `Wake Window Status` | `Wake Window` |
+| sensor | `Ambient Temperature`, `Ambient Humidity` | `Ambient Temp`, `Ambient Humid` |
+| sensor, humidity_sensor | `<reading>_min_threshold`, `<reading>_max_threshold` | `<reading>_min`, `<reading>_max` |
+| sensor | `threshold_alarm_enabled` | `alarm_enabled` |
+| tv | `Channel Relative` | `Channel Step` |
+| zigbee_gateway | `Add_zigbee_device` | `Add_zigbee_dev` |
+
+`<reading>` is `temp`, `humidity`, `illuminance`, `pressure`, `co2`, `voc`
+or `pm25`. `CO Alarm State` fits the limit and is shortened with the three
+zone alarms beside it, so that the four are named alike.
+
+The repository's CI refuses a file under `neo/` that names a parameter, or
+narrows a block to a device `name`, by an ID Neo firmware cannot have.
+
+### The `indexed` flag
+
+Neo has a property flag the classic SDK does not, `indexed`
+(`PROP_FLAG_INDEXED`). It is compared like `read` and `write`
+([section 4](#4-the-agreement-rule)): a profile for firmware that sets it on
+a parameter writes `properties: [read, write, indexed]`, and a profile that
+does not write it is not the profile of firmware that reports it.
+
+No `neo/` file writes it, because no standard parameter helper and none of
+the examples above sets it; they report `read`, `write` and storage flags.
+The flag is set by a product's own code, so it belongs in that product's
+own profile.
+
+### The `int64` data type
+
+Neo has a data type the classic SDK does not, `int64`. It is compared like
+the others ([section 4](#4-the-agreement-rule)): a profile for firmware that
+reports a parameter as `int64` writes `data_type: int64`, and one that writes
+`int` is not the profile of that firmware. A `datetime` reads an `int64` as
+epoch seconds, as it does an `int`.
+
+No `neo/` file writes it. The one standard parameter of that type is the Time
+service's `Timestamp` (`esp_rmaker_timestamp_param_create()`, present with
+`CONFIG_ESP_RMAKER_NEO_TIME_CURRENT_TIME_PARAM`), which has no entity on
+either SDK.
+
+### What the reference files leave out
+
+- `Dim` on a switch. `esp_rmaker_switch_device_create()` and the `switch`
+  example give a switch `Power` only; `esp_rmaker_dim_param_create()` is
+  used by the `matter_switch` example. `neo/switch.yaml` therefore maps
+  `Power`, and firmware with a dimmer has a profile of its own.
+- `Swing` on a fan. The `fan` and `multi_device` examples create it, as a
+  boolean of type `esp.param.direction`. Neither `fan.yaml` declares it, so
+  the fan is created without it.
+- `esp.param.identify`, a write-only number of seconds, since a `button`
+  writes `true`.
+- A temperature in another unit. `esp_rmaker_temperature_param_create()`
+  reports `unit: celsius`, and both `temperature_sensor.yaml` files state
+  `°C`. Neo firmware that reports `unit: fahrenheit` is refused by the
+  agreement rule on `unit` ([section 4](#4-the-agreement-rule)) rather than
+  shown as °C, and has a profile stating `°F`.
+
+A change that applies to both SDKs is made in both directories.
