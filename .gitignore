@@ -4,3 +4,5 @@
 .cache/
 __pycache__/
 out/
+# Left by building the package (python -m build).
+dist/

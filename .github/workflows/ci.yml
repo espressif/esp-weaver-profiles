@@ -1,7 +1,8 @@
 ---
 # CI for esp-weaver-profiles. The GitLab mirror to GitHub master verifies the
 # committed index here. Pull requests validate their profile files. PR preview
-# indexes: .github/workflows/profile_index.yml.
+# indexes: .github/workflows/profile_index.yml. Releases to PyPI:
+# .github/workflows/release.yml.
 
 name: CI
 
@@ -45,6 +46,35 @@ jobs:
       # The README and format examples must validate as written.
       - name: Check doc examples
         run: python tools/ci/check_doc_examples.py
+
+  # What .github/workflows/release.yml publishes, built and checked the same
+  # way, so that a change that breaks the package is seen before release.
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Check changelog
+        run: python tools/ci/release_notes.py --check
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+          python -m build
+          twine check --strict dist/*
+
+      - name: Check the wheel
+        run: |
+          python -m venv /tmp/wheel-venv
+          /tmp/wheel-venv/bin/pip install dist/*.whl
+          /tmp/wheel-venv/bin/python tools/ci/check_package.py
 
   yamllint:
     name: Yamllint

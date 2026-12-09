@@ -46,8 +46,8 @@ Written by CI (`.github/workflows/profile_index.yml`), one directory per
 pull request that changes `vendors/`: `pr-<number>/index.json` is the index
 of that pull request's profiles at its latest commit, built by this
 repository's `tools/build_profile_index.py`. ESP-Weaver reads it when the pull
-request number is typed in the first step of **Add device**, so a vendor tries
-a profile before it merges. Directories are removed as pull requests close.
+request number is typed in the first step of **Add device** (the field is not
+shown in the current release), so a vendor tries a profile before it merges. Directories are removed as pull requests close.
 
 Nothing here is merged anywhere; do not edit by hand.
 EOF

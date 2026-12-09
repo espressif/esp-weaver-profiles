@@ -3,7 +3,9 @@
 #
 # GitLab is where changes are merged; GitHub (espressif/esp-weaver-profiles)
 # is a mirror that `push_to_github` updates from master, and where vendors
-# open pull requests and the integration reads the files.
+# open pull requests, the integration reads the files, and a new version in
+# pyproject.toml is published to PyPI with its GitHub tag and Release
+# (.github/workflows/release.yml).
 
 stages:
   - lint
@@ -35,6 +37,7 @@ profiles:
     - tools/build_index.sh . --check
     # The README and format examples must validate as written.
     - python tools/ci/check_doc_examples.py
+    - python tools/ci/release_notes.py --check
 
 yamllint:
   extends: .python-base
@@ -53,6 +56,10 @@ codespell:
 push_to_github:
   stage: deploy
   rules:
+    # Releases are triggered automatically by master pushes
+    # (.github/workflows/release.yml); mirror any version tag pushed manually.
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+      when: on_success
     - if: '$CI_COMMIT_REF_NAME == "master"'
       when: on_success
     - when: never

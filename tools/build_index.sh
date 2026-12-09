@@ -5,7 +5,7 @@
 
 # Runs this repository's self-contained index tool.
 #
-#   tools/build_index.sh . --validate    judge the files, as CI does on a pull request
+#   tools/build_index.sh . --validate    validate the files, as CI does on a pull request
 #   tools/build_index.sh .               write index.json
 #   tools/build_index.sh . --check       say whether index.json is current
 #

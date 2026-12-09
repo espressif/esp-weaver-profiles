@@ -4,7 +4,7 @@
       "category": "climate",
       "hash": "f8a2bbd47c4ffa83",
       "model": "*",
-      "path": "vendors/espressif/air_conditioner.yaml",
+      "path": "vendors/espressif/classic/air_conditioner.yaml",
       "product": "air_conditioner",
       "product_label": "Air conditioner",
       "product_labels": {
@@ -20,7 +20,7 @@
       "category": "security",
       "hash": "2d5491067b1c0f30",
       "model": "*",
-      "path": "vendors/espressif/alarm_panel.yaml",
+      "path": "vendors/espressif/classic/alarm_panel.yaml",
       "product": "alarm_panel",
       "product_label": "Alarm panel",
       "product_labels": {
@@ -36,7 +36,7 @@
       "category": "sensors",
       "hash": "c8975a6ccd303d30",
       "model": "*",
-      "path": "vendors/espressif/battery_energy.yaml",
+      "path": "vendors/espressif/classic/battery_energy.yaml",
       "product": "battery_energy",
       "product_label": "Battery and energy",
       "product_labels": {
@@ -52,7 +52,7 @@
       "category": "sensors",
       "hash": "6ca7ebaa587e4b39",
       "model": "*",
-      "path": "vendors/espressif/binary_sensor.yaml",
+      "path": "vendors/espressif/classic/binary_sensor.yaml",
       "product": "binary_sensor",
       "product_label": "Binary sensor",
       "product_labels": {
@@ -68,7 +68,7 @@
       "category": "covers",
       "hash": "6bcb8b98e26f5dcf",
       "model": "*",
-      "path": "vendors/espressif/blinds_external.yaml",
+      "path": "vendors/espressif/classic/blinds_external.yaml",
       "product": "blinds_external",
       "product_label": "External blinds",
       "product_labels": {
@@ -84,7 +84,7 @@
       "category": "covers",
       "hash": "21881792d2fcd646",
       "model": "*",
-      "path": "vendors/espressif/blinds_internal.yaml",
+      "path": "vendors/espressif/classic/blinds_internal.yaml",
       "product": "blinds_internal",
       "product_label": "Internal blinds",
       "product_labels": {
@@ -100,7 +100,7 @@
       "category": "sensors",
       "hash": "0bac8a0b5689e4f1",
       "model": "*",
-      "path": "vendors/espressif/event.yaml",
+      "path": "vendors/espressif/classic/event.yaml",
       "product": "event",
       "product_label": "Event",
       "product_labels": {
@@ -116,7 +116,7 @@
       "category": "climate",
       "hash": "0ad65511070c4373",
       "model": "*",
-      "path": "vendors/espressif/fan.yaml",
+      "path": "vendors/espressif/classic/fan.yaml",
       "product": "fan",
       "product_label": "Fan",
       "product_labels": {
@@ -132,7 +132,7 @@
       "category": "covers",
       "hash": "9a3d66570aefaebb",
       "model": "*",
-      "path": "vendors/espressif/garage_door.yaml",
+      "path": "vendors/espressif/classic/garage_door.yaml",
       "product": "garage_door",
       "product_label": "Garage door",
       "product_labels": {
@@ -148,7 +148,7 @@
       "category": "security",
       "hash": "1b763a9e74da178c",
       "model": "*",
-      "path": "vendors/espressif/garage_door_lock.yaml",
+      "path": "vendors/espressif/classic/garage_door_lock.yaml",
       "product": "garage_door_lock",
       "product_label": "Garage door lock",
       "product_labels": {
@@ -164,7 +164,7 @@
       "category": "climate",
       "hash": "a0b76721846e747c",
       "model": "*",
-      "path": "vendors/espressif/humidifier.yaml",
+      "path": "vendors/espressif/classic/humidifier.yaml",
       "product": "humidifier",
       "product_label": "Humidifier",
       "product_labels": {
@@ -180,7 +180,7 @@
       "category": "sensors",
       "hash": "c9b5c7844604c6e3",
       "model": "*",
-      "path": "vendors/espressif/humidity_sensor.yaml",
+      "path": "vendors/espressif/classic/humidity_sensor.yaml",
       "product": "humidity_sensor",
       "product_label": "Temperature and humidity sensor",
       "product_labels": {
@@ -196,7 +196,7 @@
       "category": "sensors",
       "hash": "8f303322fa1529d1",
       "model": "*",
-      "path": "vendors/espressif/imu_gesture.yaml",
+      "path": "vendors/espressif/classic/imu_gesture.yaml",
       "product": "imu_gesture",
       "product_label": "IMU gesture",
       "product_labels": {
@@ -212,7 +212,7 @@
       "category": "sensors",
       "hash": "ed9f3c32f31e2f1f",
       "model": "*",
-      "path": "vendors/espressif/interactive_input.yaml",
+      "path": "vendors/espressif/classic/interactive_input.yaml",
       "product": "interactive_input",
       "product_label": "Interactive input",
       "product_labels": {
@@ -228,7 +228,7 @@
       "category": "cleaning",
       "hash": "c0a16d733d577bc6",
       "model": "*",
-      "path": "vendors/espressif/lawn_mower.yaml",
+      "path": "vendors/espressif/classic/lawn_mower.yaml",
       "product": "lawn_mower",
       "product_label": "Lawn mower",
       "product_labels": {
@@ -244,7 +244,7 @@
       "category": "lighting",
       "hash": "a68a1b2c0e427ebb",
       "model": "*",
-      "path": "vendors/espressif/light.yaml",
+      "path": "vendors/espressif/classic/light.yaml",
       "product": "light",
       "product_label": "Light",
       "product_labels": {
@@ -260,7 +260,7 @@
       "category": "lighting",
       "hash": "0c296b8648019127",
       "model": "*",
-      "path": "vendors/espressif/lightbulb.yaml",
+      "path": "vendors/espressif/classic/lightbulb.yaml",
       "product": "lightbulb",
       "product_label": "Lightbulb",
       "product_labels": {
@@ -276,7 +276,7 @@
       "category": "security",
       "hash": "996eded312b1cea5",
       "model": "*",
-      "path": "vendors/espressif/lock.yaml",
+      "path": "vendors/espressif/classic/lock.yaml",
       "product": "lock",
       "product_label": "Lock",
       "product_labels": {
@@ -292,7 +292,7 @@
       "category": "sensors",
       "hash": "da27f1ea1c79cbb7",
       "model": "*",
-      "path": "vendors/espressif/low_power_sleep.yaml",
+      "path": "vendors/espressif/classic/low_power_sleep.yaml",
       "product": "low_power_sleep",
       "product_label": "Low-power sleep",
       "product_labels": {
@@ -308,7 +308,7 @@
       "category": "switches",
       "hash": "14e6b53578c3f618",
       "model": "*",
-      "path": "vendors/espressif/outlet.yaml",
+      "path": "vendors/espressif/classic/outlet.yaml",
       "product": "outlet",
       "product_label": "Outlet",
       "product_labels": {
@@ -324,7 +324,7 @@
       "category": "switches",
       "hash": "fd886eee59a6857a",
       "model": "*",
-      "path": "vendors/espressif/plug.yaml",
+      "path": "vendors/espressif/classic/plug.yaml",
       "product": "plug",
       "product_label": "Plug",
       "product_labels": {
@@ -340,7 +340,7 @@
       "category": "media",
       "hash": "db82013f378d0a59",
       "model": "*",
-      "path": "vendors/espressif/remote_control.yaml",
+      "path": "vendors/espressif/classic/remote_control.yaml",
       "product": "remote_control",
       "product_label": "Remote control",
       "product_labels": {
@@ -356,7 +356,7 @@
       "category": "switches",
       "hash": "9d1c9bec23eb4a65",
       "model": "*",
-      "path": "vendors/espressif/sensor.yaml",
+      "path": "vendors/espressif/classic/sensor.yaml",
       "product": "sensor",
       "product_label": "Environment sensor",
       "product_labels": {
@@ -372,7 +372,7 @@
       "category": "security",
       "hash": "73894f7f16005bdd",
       "model": "*",
-      "path": "vendors/espressif/siren.yaml",
+      "path": "vendors/espressif/classic/siren.yaml",
       "product": "siren",
       "product_label": "Siren",
       "product_labels": {
@@ -388,7 +388,7 @@
       "category": "switches",
       "hash": "d012978bd78757a9",
       "model": "*",
-      "path": "vendors/espressif/socket.yaml",
+      "path": "vendors/espressif/classic/socket.yaml",
       "product": "socket",
       "product_label": "Socket",
       "product_labels": {
@@ -404,7 +404,7 @@
       "category": "media",
       "hash": "58cca9fbcfb7a4f9",
       "model": "*",
-      "path": "vendors/espressif/speaker.yaml",
+      "path": "vendors/espressif/classic/speaker.yaml",
       "product": "speaker",
       "product_label": "Speaker",
       "product_labels": {
@@ -420,7 +420,7 @@
       "category": "switches",
       "hash": "4aa0fd87a84d4d42",
       "model": "*",
-      "path": "vendors/espressif/switch.yaml",
+      "path": "vendors/espressif/classic/switch.yaml",
       "product": "switch",
       "product_label": "Switch",
       "product_labels": {
@@ -436,7 +436,7 @@
       "category": "sensors",
       "hash": "ff862d421e47536f",
       "model": "*",
-      "path": "vendors/espressif/temperature_sensor.yaml",
+      "path": "vendors/espressif/classic/temperature_sensor.yaml",
       "product": "temperature_sensor",
       "product_label": "Temperature sensor",
       "product_labels": {
@@ -452,7 +452,7 @@
       "category": "climate",
       "hash": "45ead7ab2de02008",
       "model": "*",
-      "path": "vendors/espressif/thermostat.yaml",
+      "path": "vendors/espressif/classic/thermostat.yaml",
       "product": "thermostat",
       "product_label": "Thermostat",
       "product_labels": {
@@ -468,7 +468,7 @@
       "category": "media",
       "hash": "30164c4383a287bf",
       "model": "*",
-      "path": "vendors/espressif/tv.yaml",
+      "path": "vendors/espressif/classic/tv.yaml",
       "product": "tv",
       "product_label": "TV",
       "product_labels": {
@@ -484,7 +484,7 @@
       "category": "cleaning",
       "hash": "d4b3947eba72d1fc",
       "model": "*",
-      "path": "vendors/espressif/vacuum.yaml",
+      "path": "vendors/espressif/classic/vacuum.yaml",
       "product": "vacuum",
       "product_label": "Vacuum",
       "product_labels": {
@@ -500,7 +500,7 @@
       "category": "covers",
       "hash": "b96d6a2e8f28f1eb",
       "model": "*",
-      "path": "vendors/espressif/valve.yaml",
+      "path": "vendors/espressif/classic/valve.yaml",
       "product": "valve",
       "product_label": "Valve",
       "product_labels": {
@@ -516,7 +516,7 @@
       "category": "switches",
       "hash": "b9dedc09d5483f3c",
       "model": "*",
-      "path": "vendors/espressif/washer.yaml",
+      "path": "vendors/espressif/classic/washer.yaml",
       "product": "washer",
       "product_label": "Washer",
       "product_labels": {
@@ -532,7 +532,7 @@
       "category": "climate",
       "hash": "4f430dab4e2b5c8e",
       "model": "*",
-      "path": "vendors/espressif/water_heater_control.yaml",
+      "path": "vendors/espressif/classic/water_heater_control.yaml",
       "product": "water_heater_control",
       "product_label": "Water heater",
       "product_labels": {
@@ -548,7 +548,567 @@
       "category": "switches",
       "hash": "fe4ef0a32f37599a",
       "model": "*",
-      "path": "vendors/espressif/zigbee_gateway.yaml",
+      "path": "vendors/espressif/classic/zigbee_gateway.yaml",
+      "product": "zigbee_gateway",
+      "product_label": "Zigbee gateway",
+      "product_labels": {
+        "zh-Hans": "Zigbee 网关"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "climate",
+      "hash": "3f8e92cc30f4944d",
+      "model": "*",
+      "path": "vendors/espressif/neo/air_conditioner.yaml",
+      "product": "air_conditioner",
+      "product_label": "Air conditioner",
+      "product_labels": {
+        "zh-Hans": "空调"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "security",
+      "hash": "1047889643236a04",
+      "model": "*",
+      "path": "vendors/espressif/neo/alarm_panel.yaml",
+      "product": "alarm_panel",
+      "product_label": "Alarm panel",
+      "product_labels": {
+        "zh-Hans": "报警面板"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "sensors",
+      "hash": "c8975a6ccd303d30",
+      "model": "*",
+      "path": "vendors/espressif/neo/battery_energy.yaml",
+      "product": "battery_energy",
+      "product_label": "Battery and energy",
+      "product_labels": {
+        "zh-Hans": "电池与能耗"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "sensors",
+      "hash": "6ca7ebaa587e4b39",
+      "model": "*",
+      "path": "vendors/espressif/neo/binary_sensor.yaml",
+      "product": "binary_sensor",
+      "product_label": "Binary sensor",
+      "product_labels": {
+        "zh-Hans": "二进制传感器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "covers",
+      "hash": "6bcb8b98e26f5dcf",
+      "model": "*",
+      "path": "vendors/espressif/neo/blinds_external.yaml",
+      "product": "blinds_external",
+      "product_label": "External blinds",
+      "product_labels": {
+        "zh-Hans": "外置百叶窗"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "covers",
+      "hash": "21881792d2fcd646",
+      "model": "*",
+      "path": "vendors/espressif/neo/blinds_internal.yaml",
+      "product": "blinds_internal",
+      "product_label": "Internal blinds",
+      "product_labels": {
+        "zh-Hans": "内置百叶窗"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "sensors",
+      "hash": "0bac8a0b5689e4f1",
+      "model": "*",
+      "path": "vendors/espressif/neo/event.yaml",
+      "product": "event",
+      "product_label": "Event",
+      "product_labels": {
+        "zh-Hans": "事件"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "climate",
+      "hash": "48b52d3a4306706d",
+      "model": "*",
+      "path": "vendors/espressif/neo/fan.yaml",
+      "product": "fan",
+      "product_label": "Fan",
+      "product_labels": {
+        "zh-Hans": "风扇"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "covers",
+      "hash": "9a3d66570aefaebb",
+      "model": "*",
+      "path": "vendors/espressif/neo/garage_door.yaml",
+      "product": "garage_door",
+      "product_label": "Garage door",
+      "product_labels": {
+        "zh-Hans": "车库门"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "security",
+      "hash": "1b763a9e74da178c",
+      "model": "*",
+      "path": "vendors/espressif/neo/garage_door_lock.yaml",
+      "product": "garage_door_lock",
+      "product_label": "Garage door lock",
+      "product_labels": {
+        "zh-Hans": "车库门锁"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "climate",
+      "hash": "a0b76721846e747c",
+      "model": "*",
+      "path": "vendors/espressif/neo/humidifier.yaml",
+      "product": "humidifier",
+      "product_label": "Humidifier",
+      "product_labels": {
+        "zh-Hans": "加湿器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "sensors",
+      "hash": "cf7052aabac7942d",
+      "model": "*",
+      "path": "vendors/espressif/neo/humidity_sensor.yaml",
+      "product": "humidity_sensor",
+      "product_label": "Temperature and humidity sensor",
+      "product_labels": {
+        "zh-Hans": "温湿度传感器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "sensors",
+      "hash": "e222ede8917b488c",
+      "model": "*",
+      "path": "vendors/espressif/neo/imu_gesture.yaml",
+      "product": "imu_gesture",
+      "product_label": "IMU gesture",
+      "product_labels": {
+        "zh-Hans": "IMU 手势"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "sensors",
+      "hash": "ed9f3c32f31e2f1f",
+      "model": "*",
+      "path": "vendors/espressif/neo/interactive_input.yaml",
+      "product": "interactive_input",
+      "product_label": "Interactive input",
+      "product_labels": {
+        "zh-Hans": "交互输入"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "cleaning",
+      "hash": "c0a16d733d577bc6",
+      "model": "*",
+      "path": "vendors/espressif/neo/lawn_mower.yaml",
+      "product": "lawn_mower",
+      "product_label": "Lawn mower",
+      "product_labels": {
+        "zh-Hans": "割草机"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "lighting",
+      "hash": "12365e8ce391d306",
+      "model": "*",
+      "path": "vendors/espressif/neo/light.yaml",
+      "product": "light",
+      "product_label": "Light",
+      "product_labels": {
+        "zh-Hans": "灯"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "lighting",
+      "hash": "570c0fea8a1edf50",
+      "model": "*",
+      "path": "vendors/espressif/neo/lightbulb.yaml",
+      "product": "lightbulb",
+      "product_label": "Lightbulb",
+      "product_labels": {
+        "zh-Hans": "灯泡"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "security",
+      "hash": "996eded312b1cea5",
+      "model": "*",
+      "path": "vendors/espressif/neo/lock.yaml",
+      "product": "lock",
+      "product_label": "Lock",
+      "product_labels": {
+        "zh-Hans": "锁"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "sensors",
+      "hash": "630ef2334277beb6",
+      "model": "*",
+      "path": "vendors/espressif/neo/low_power_sleep.yaml",
+      "product": "low_power_sleep",
+      "product_label": "Low-power sleep",
+      "product_labels": {
+        "zh-Hans": "低功耗休眠"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "switches",
+      "hash": "14e6b53578c3f618",
+      "model": "*",
+      "path": "vendors/espressif/neo/outlet.yaml",
+      "product": "outlet",
+      "product_label": "Outlet",
+      "product_labels": {
+        "zh-Hans": "电源插座"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "switches",
+      "hash": "fd886eee59a6857a",
+      "model": "*",
+      "path": "vendors/espressif/neo/plug.yaml",
+      "product": "plug",
+      "product_label": "Plug",
+      "product_labels": {
+        "zh-Hans": "插头"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "media",
+      "hash": "db82013f378d0a59",
+      "model": "*",
+      "path": "vendors/espressif/neo/remote_control.yaml",
+      "product": "remote_control",
+      "product_label": "Remote control",
+      "product_labels": {
+        "zh-Hans": "遥控器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "switches",
+      "hash": "c53738ab3f9a79f5",
+      "model": "*",
+      "path": "vendors/espressif/neo/sensor.yaml",
+      "product": "sensor",
+      "product_label": "Environment sensor",
+      "product_labels": {
+        "zh-Hans": "环境传感器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "security",
+      "hash": "73894f7f16005bdd",
+      "model": "*",
+      "path": "vendors/espressif/neo/siren.yaml",
+      "product": "siren",
+      "product_label": "Siren",
+      "product_labels": {
+        "zh-Hans": "警报器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "switches",
+      "hash": "d012978bd78757a9",
+      "model": "*",
+      "path": "vendors/espressif/neo/socket.yaml",
+      "product": "socket",
+      "product_label": "Socket",
+      "product_labels": {
+        "zh-Hans": "插座"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "media",
+      "hash": "58cca9fbcfb7a4f9",
+      "model": "*",
+      "path": "vendors/espressif/neo/speaker.yaml",
+      "product": "speaker",
+      "product_label": "Speaker",
+      "product_labels": {
+        "zh-Hans": "扬声器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "switches",
+      "hash": "4aa0fd87a84d4d42",
+      "model": "*",
+      "path": "vendors/espressif/neo/switch.yaml",
+      "product": "switch",
+      "product_label": "Switch",
+      "product_labels": {
+        "zh-Hans": "开关"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "sensors",
+      "hash": "ff862d421e47536f",
+      "model": "*",
+      "path": "vendors/espressif/neo/temperature_sensor.yaml",
+      "product": "temperature_sensor",
+      "product_label": "Temperature sensor",
+      "product_labels": {
+        "zh-Hans": "温度传感器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "climate",
+      "hash": "ced61533e51fdbd4",
+      "model": "*",
+      "path": "vendors/espressif/neo/thermostat.yaml",
+      "product": "thermostat",
+      "product_label": "Thermostat",
+      "product_labels": {
+        "zh-Hans": "恒温器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "media",
+      "hash": "d91b982b836de0a6",
+      "model": "*",
+      "path": "vendors/espressif/neo/tv.yaml",
+      "product": "tv",
+      "product_label": "TV",
+      "product_labels": {
+        "zh-Hans": "电视"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "cleaning",
+      "hash": "d4b3947eba72d1fc",
+      "model": "*",
+      "path": "vendors/espressif/neo/vacuum.yaml",
+      "product": "vacuum",
+      "product_label": "Vacuum",
+      "product_labels": {
+        "zh-Hans": "扫地机器人"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "covers",
+      "hash": "b96d6a2e8f28f1eb",
+      "model": "*",
+      "path": "vendors/espressif/neo/valve.yaml",
+      "product": "valve",
+      "product_label": "Valve",
+      "product_labels": {
+        "zh-Hans": "阀门"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "switches",
+      "hash": "b9dedc09d5483f3c",
+      "model": "*",
+      "path": "vendors/espressif/neo/washer.yaml",
+      "product": "washer",
+      "product_label": "Washer",
+      "product_labels": {
+        "zh-Hans": "洗衣机"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "climate",
+      "hash": "3706e3867ebec8f0",
+      "model": "*",
+      "path": "vendors/espressif/neo/water_heater_control.yaml",
+      "product": "water_heater_control",
+      "product_label": "Water heater",
+      "product_labels": {
+        "zh-Hans": "热水器"
+      },
+      "vendor": "espressif",
+      "vendor_label": "Espressif",
+      "vendor_labels": {
+        "zh-Hans": "乐鑫"
+      }
+    },
+    {
+      "category": "switches",
+      "hash": "6ac370ce30290529",
+      "model": "*",
+      "path": "vendors/espressif/neo/zigbee_gateway.yaml",
       "product": "zigbee_gateway",
       "product_label": "Zigbee gateway",
       "product_labels": {
