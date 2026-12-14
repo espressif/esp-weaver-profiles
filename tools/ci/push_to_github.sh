@@ -11,6 +11,7 @@ if [ -n "${CI_COMMIT_TAG}" ]; then
     # for tags
     git push github "${CI_COMMIT_TAG}"
 else
-    # for branches
-    git push github "${CI_COMMIT_SHA}:refs/heads/${CI_COMMIT_REF_NAME}"
+    # Mirror GitLab's default branch to GitHub's default branch (main).
+    TARGET_BRANCH="${GH_TARGET_BRANCH:-main}"
+    git push github "${CI_COMMIT_SHA}:refs/heads/${TARGET_BRANCH}"
 fi

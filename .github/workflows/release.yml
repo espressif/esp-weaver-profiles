@@ -1,7 +1,7 @@
 ---
 # Publishes the repository to PyPI as the esp-weaver-profiles package and
 # creates the matching GitHub tag and Release whenever a new version in
-# pyproject.toml lands on master (mirrored from GitLab; see .gitlab-ci.yml).
+# pyproject.toml lands on main (mirrored from GitLab; see .gitlab-ci.yml).
 #
 # Daily pushes that do not bump pyproject.toml are skipped automatically.
 # Publishing uses the repository secret PYPI_PROJECT_TOKEN with twine; the
@@ -12,7 +12,7 @@ name: Release
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:

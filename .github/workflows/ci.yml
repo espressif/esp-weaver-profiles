@@ -1,5 +1,5 @@
 ---
-# CI for esp-weaver-profiles. The GitLab mirror to GitHub master verifies the
+# CI for esp-weaver-profiles. The GitLab mirror to GitHub main verifies the
 # committed index here. Pull requests validate their profile files. PR preview
 # indexes: .github/workflows/profile_index.yml. Releases to PyPI:
 # .github/workflows/release.yml.
@@ -8,10 +8,10 @@ name: CI
 
 on:
   push:
-    # The GitLab mirror pushes master (see .gitlab-ci.yml).
-    branches: [master, main]
+    # The GitLab mirror pushes to main (see .gitlab-ci.yml).
+    branches: [main]
   pull_request:
-    branches: [master, main]
+    branches: [main]
 
 env:
   PYTHON_VERSION: "3.13"
