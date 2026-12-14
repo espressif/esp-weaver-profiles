@@ -8,7 +8,7 @@ this repository (and from the built-in, local and downloaded copies on the machi
 
 The integration reads the repository as raw files from
 
-- `https://raw.githubusercontent.com/espressif/esp-weaver-profiles/master/`
+- `https://raw.githubusercontent.com/espressif/esp-weaver-profiles/main/`
 
 (`PROFILE_SOURCES` in the integration's `profiles/mirror.py`): `index.json`
 at the root, then each product's file at the path the index gives.
@@ -26,8 +26,8 @@ tools/build_profile_index.py     self-contained profile validator and index gene
 tools/profilelib/                version 1 schema, hash, product category, and index logic
 tools/build_index.sh             runs the local index tool: --validate, --check, or write index.json
 tools/ci/                        GitHub PR-index publishing, GitLab-to-GitHub mirroring, package and changelog checks
-.github/workflows/               ci.yml (validate a pull request and check its index; check the index on master; build the package), profile_index.yml (a pull request's own index), release.yml (publish new versions on master to PyPI and create the GitHub tag and Release)
-.gitlab-ci.yml                   the source repository's pipeline: check the index, lint, mirror master to GitHub
+.github/workflows/               ci.yml (validate a pull request and check its index; check the index on main; build the package), profile_index.yml (a pull request's own index), release.yml (publish new versions on main to PyPI and create the GitHub tag and Release)
+.gitlab-ci.yml                   the source repository's pipeline: check the index, lint, mirror the default branch to GitHub main
 requirements.txt                 dependencies of the tool and the linters
 pyproject.toml                   name and version of the Python package the repository is released as
 CHANGELOG.md                     release notes per version (read by release.yml)
@@ -148,7 +148,7 @@ repeated in a product YAML.
 5. The maintainer imports the pull request into a branch of the source
    repository on GitLab, regenerates `index.json` there manually with
    `tools/build_index.sh .`, commits it on the same branch, and merges
-   after CI passes. The mirror publishes the result to `master` on GitHub.
+   after CI passes. The mirror publishes the result to `main` on GitHub.
    The product is in the integration's list from then on: the list
    refreshes its index each time it opens.
 
@@ -205,8 +205,8 @@ minutes.
 
 ## Releases
 
-Merging a new version in `pyproject.toml` to `master` publishes the repository
-to PyPI as the `esp-weaver-profiles` package and creates the matching
+Merging a new version in `pyproject.toml` to the default branch publishes the
+repository to PyPI as the `esp-weaver-profiles` package and creates the matching
 `v<version>` GitHub tag and Release: `index.json` and the product files under
 `vendors/` as they are at that commit, and no code beyond the paths to them:
 
@@ -220,14 +220,14 @@ A maintainer makes a release in one merge request:
 
 1. Bump `version` in `pyproject.toml` and add the matching `## <version> - <date>`
    section to `CHANGELOG.md`.
-2. Merge the change to `master` on GitLab. The mirror pushes `master` to
-   GitHub, where `.github/workflows/release.yml` checks that the version is
+2. Merge the change to GitLab's default branch. The mirror pushes it to `main`
+   on GitHub, where `.github/workflows/release.yml` checks that the version is
    not yet on PyPI, verifies `CHANGELOG.md`, `index.json` and the built wheel,
    publishes the source distribution and the wheel to PyPI, and creates the
    `v<version>` tag and GitHub Release from `CHANGELOG.md`. Pushes that do not
    bump `pyproject.toml` are skipped automatically.
 
-A release does not change what the integration reads from `master`. To build
+A release does not change what the integration reads from `main`. To build
 and check the package locally:
 
 ```sh

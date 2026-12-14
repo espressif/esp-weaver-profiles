@@ -31,7 +31,7 @@ dependencies = []
 [project.urls]
 Homepage = "https://github.com/espressif/esp-weaver-profiles"
 Issues = "https://github.com/espressif/esp-weaver-profiles/issues"
-Changelog = "https://github.com/espressif/esp-weaver-profiles/blob/master/CHANGELOG.md"
+Changelog = "https://github.com/espressif/esp-weaver-profiles/blob/main/CHANGELOG.md"
 
 # The repository keeps the files at its root, where the paths in index.json
 # point; the wheel carries them inside the package, under the same paths.
