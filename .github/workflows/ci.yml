@@ -1,8 +1,7 @@
 ---
 # CI for esp-weaver-profiles. The GitLab mirror to GitHub main verifies the
-# committed index here. Pull requests validate their profile files. PR preview
-# indexes: .github/workflows/profile_index.yml. Releases to PyPI:
-# .github/workflows/release.yml.
+# committed index here. Pull requests validate their profile files. Releases
+# to PyPI: .github/workflows/release.yml.
 
 name: CI
 
@@ -14,7 +13,7 @@ on:
     branches: [main]
 
 env:
-  PYTHON_VERSION: "3.13"
+  PYTHON_VERSION: "3.14"
 
 jobs:
   profiles:

@@ -18,8 +18,8 @@ the integration's `docs/device_profiles_in_detail.md`. This file does not repeat
 explains the decisions behind the shipped files.
 
 The ten services (`esp.service.*`) are not in this directory. They are shared
-by every product and are maintained in the integration, in
-`custom_components/esp_weaver/device_profiles/service_layer.yaml`. The
+by every product and are maintained in the `aioespweaver` library, in
+`aioespweaver/profiles/data/service_layer.yaml`. The
 comment above each service in that file keeps the service-side decisions, and
 the file refers back to this document when a rule is common to both.
 
@@ -683,12 +683,11 @@ Two similar names that do not conflict, recorded so they are not re-checked:
 
 ## 13. Maintenance
 
-- The integration ships a byte-identical copy of the profile files in this
-  directory as its built-in profiles, under `custom_components/esp_weaver/device_profiles/espressif/`.
-  Maintainers copy changes across manually; the integration's
-  `tools/check_shipped_profiles.py --repository <path>` reports any
-  difference and `--sync` copies the repository's files over the shipped
-  ones. Neither repository's CI performs the sync.
+- The profile files in this directory reach the integration through the
+  `esp-weaver-profiles` PyPI package (released automatically when `version` in
+  `pyproject.toml` is bumped on the default branch). Once a new version is
+  published, bump the `esp-weaver-profiles` pin in the integration's
+  `manifest.json` and `requirements_test.txt`.
 - Comments, including this file, and the display-only `vendor_label`,
   `vendor_labels`, `product_label` and `product_labels` fields do not enter a
   profile's content hash. Changes to any label field still change the display metadata

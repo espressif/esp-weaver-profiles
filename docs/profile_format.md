@@ -196,9 +196,9 @@ tools/build_index.sh . --validate   # validate the files, as CI does
 tools/build_index.sh . --check      # report whether index.json is current
 ```
 
-The tooling is self-contained in this repository (`tools/profilelib/`,
-needing only Python with PyYAML and voluptuous) and implements the same
-schema and hash as the integration, so a file the tool accepts is one the
+The tooling comes from [`aioespweaver`](https://github.com/espressif/aioespweaver)
+(pinned in `requirements.txt`, requiring Python 3.14+), which is the same code
+the integration runs at runtime, so a file the tool accepts is one the
 integration lists and loads.
 
 ## Submitting
