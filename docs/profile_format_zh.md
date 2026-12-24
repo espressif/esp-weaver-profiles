@@ -134,8 +134,7 @@ tools/build_index.sh . --validate   # 按 CI 的标准校验全部文件
 tools/build_index.sh . --check      # 检查 index.json 是否为最新
 ```
 
-工具完全包含在本仓库中（`tools/profilelib/`，只需要安装了 PyYAML 和 voluptuous
-的 Python），实现与集成相同的 schema 和哈希，因此工具接受的文件即集成能够列出和加载的文件。
+校验与索引工具来自 [`aioespweaver`](https://github.com/espressif/aioespweaver)（版本固定在 `requirements.txt`，需要 Python 3.14+），与集成运行时使用的代码完全一致，因此工具接受的文件即集成能够列出和加载的文件。
 
 ## 提交
 

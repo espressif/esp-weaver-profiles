@@ -22,11 +22,8 @@ from pathlib import Path
 import re
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
+from aioespweaver.profiles.schema import ProfileError, validate_profile
 import yaml
-
-from profilelib.schema import ProfileError, validate_profile
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 YAML_BLOCK = re.compile(r"```yaml\n(.*?)```", re.DOTALL)

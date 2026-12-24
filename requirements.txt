@@ -1,6 +1,6 @@
-# Runtime dependencies of this repository's profile and index tools.
-PyYAML==6.0.3
-voluptuous==0.15.2
+# Profile validation and index tooling (the same code ESP-Weaver runs at
+# runtime; requires Python 3.14+).
+aioespweaver==0.0.1
 
 # Linters CI runs.
 yamllint==1.35.1

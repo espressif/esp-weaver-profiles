@@ -16,12 +16,12 @@ variables:
   PYTHONUNBUFFERED: "1"
 
 cache:
-  key: "python-deps-v1"
+  key: "python-deps-v2"
   paths:
     - .cache/pip
 
 .python-base:
-  image: python:3.13.2
+  image: python:3.14.2
   tags:
     - shell
   before_script:
@@ -63,7 +63,7 @@ push_to_github:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: on_success
     - when: never
-  image: python:3.13.2
+  image: python:3.14.2
   tags:
     - shell
   variables:
